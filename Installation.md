@@ -16,6 +16,8 @@ git clone https://github.com/Merrick28/delain.git
 chmod -R 777 delain/sql
 ```
 
+Si vous avez fait un fork du projet, remplacez l'URL par celle de votre fork.
+
 # Préparation de la base de données
 
 ## Droits d'accès
