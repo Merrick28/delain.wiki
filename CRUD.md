@@ -108,7 +108,7 @@ $retourDep = $perso->deplace($_REQUEST['code']);
 
 # C'est bien beau tout ça, mais je les créé comment mes classes ?
 
-Allez sur la page http://<project_url>/cree_classe.php?table=compte et remplacez le nom de la table par ce que vous voulez.
+Allez sur la page http://(project_url)/cree_classe.php?table=compte et remplacez le nom de la table par ce que vous voulez.
 
 Copier le texte affiché, et créez le fichier public_html/includes/class.xxxx.php (en remplaçant aussi xxxx par le nom de la table), collez-y ce que vous avez copié, et sauvegardez.
 
