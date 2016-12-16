@@ -1,10 +1,28 @@
 L'installation est décrite sur un serveur Ubuntu 16.04 LTS. Si vous installez sur un autre distribution (RedHat, FreBSD), ou une autre plateforme (Windows), il vous faudra adapter les instructions. Sous Windows, la partie "cron" ne sera pas utilisable. De même, si vous voulez utiliser un autre serveur web qu'apache, il faudra modifier la configuration des virtualHosts.
 
-# prérequis
+Pour toutes la suite de la documentation, on suppose que le projet est installé dans /home/delain.
+Si ce n'est pas le cas, il vous faudra adapter tous les chemins en fonction.
+
+# Prérequis
 
 Installation des packages postgresql, apache2, php
 
 # Récupération du code source
+
+Mettez vous dans le répertoire désiré (/home/delain par défaut)
+`git clone https://github.com/Merrick28/delain.git
+chmod -R 777 delain/sql`
+
+# Préparation de la base de données
+
+La base de données nécessite un groupe "delain" pour fonctionner. Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
+
+
+`su - postgresql
+createdb delain
+psql delain < /home/delain/sql/intial_import.sql
+exit`
+
 
 
 
