@@ -5,7 +5,16 @@ Si ce n'est pas le cas, il vous faudra adapter tous les chemins en fonction.
 
 # Prérequis
 
+## Dépendances
+
 Installation des packages postgresql, apache2, php
+
+## Création d'un utilisateur dédié
+
+```
+useradd delain
+usermod -a -G apache2 delain
+```
 
 # Récupération du code source
 
