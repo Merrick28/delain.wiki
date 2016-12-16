@@ -18,6 +18,8 @@ chmod -R 777 delain/sql
 
 # Préparation de la base de données
 
+## Droits d'accès
+
 La base de données nécessite un groupe "delain" pour fonctionner. 
 S'il n'est pas créé, vous devez le faire :
 
@@ -25,14 +27,27 @@ S'il n'est pas créé, vous devez le faire :
 su - postgresql
 psql
 create group delain;
+exit
+exit
 ```
+
+Il faut également créer un utilisateur **webdelain ** qui aura accès aux objets. Si cet utilisateur n'existe pas encore :
+
+```
+su - postgresql
+psql
+create role webdelain INHERIT IN GROUP delain WITH PASSWORD 'mypassword';
+exit
+exit
+```
+
 
 Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
 
 ```
 su - postgresql
 createdb delain
-psql delain < /home/delain/sql/intial_import.sql
+psql delain < /home/delain/sql/initial_import.sql
 exit
 ```
 
