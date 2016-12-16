@@ -1,0 +1,17 @@
+# Généralités
+
+Vous ne pouvez pas intervenir directement sur le code de Delain. Afin de pouvoir participer, vous devez créer un fork.
+Pour cela, cliquez sur le bouton "fork" en haut à droite, à la racine du projet Delain. Cela va créer une copie du projet Delain dans votre compte.
+
+De là, vous pouvez l'installer en suivant la documentation d'installation, en changeant l'url du clone par celui de votre projet.
+
+# Pull request
+
+Une fois que vous avez fait vos modifications sur votre fork, il faut les commiter et les pousser sur GitHub.
+Quand vous êtes sur que votre code est ok, cliquez sur "new pull request". Cela va alerter les développeurs du projet Delain, qui vont analyser le code proposé, et décider (ou non) de l'intégrer dans le code principal.
+
+# Modifications de la structure de la base de données
+
+(TODO : à écrire)
+
+
