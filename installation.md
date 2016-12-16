@@ -9,19 +9,19 @@ Installation des packages postgresql, apache2, php
 
 # Récupération du code source
 
-Mettez vous dans le répertoire désiré (/home/delain par défaut)
-`git clone https://github.com/Merrick28/delain.git
-chmod -R 777 delain/sql`
+Mettez vous dans le répertoire désiré (/home/delain par défaut)  
+
+`git clone https://github.com/Merrick28/delain.git`
+`chmod -R 777 delain/sql`
 
 # Préparation de la base de données
 
 La base de données nécessite un groupe "delain" pour fonctionner. Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
 
-
-`su - postgresql
-createdb delain
-psql delain < /home/delain/sql/intial_import.sql
-exit`
+`su - postgresql`
+`createdb delain`
+`psql delain < /home/delain/sql/intial_import.sql`
+`exit`
 
 
 
