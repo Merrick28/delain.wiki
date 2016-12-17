@@ -48,6 +48,22 @@ exit
 exit
 ```
 
+Il faut entrer les droits de connexion de l'utilisateur webdelain dans le fichier **/etc/postgresql/9.5/main/pg_hba.conf** en ajoutant la ligne
+
+```
+local   delain     webdelain md5
+```
+avant la ligne
+```
+local   all   all   peer
+```
+Puis redémarrer postgrels
+```
+systemctl restart postgresql
+```
+
+
+
 Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
 
 ```
