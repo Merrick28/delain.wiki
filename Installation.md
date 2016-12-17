@@ -43,7 +43,7 @@ S'il n'est pas créé, vous devez le faire :
 sudo su - postgres
 psql
 create group delain;
-create role webdelain INHERIT IN GROUP delain WITH PASSWORD 'mypassword';
+create role webdelain INHERIT IN GROUP delain PASSWORD 'mypassword';
 exit
 exit
 ```
