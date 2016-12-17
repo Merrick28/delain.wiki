@@ -62,7 +62,7 @@ Puis redémarrer postgrels
 systemctl restart postgresql
 ```
 
-
+## Importation des données
 
 Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
 
