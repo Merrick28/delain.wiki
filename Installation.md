@@ -17,7 +17,6 @@ sudo apt install apache2 php libapache2-mod-php php-pgsql postgresql
 
 ```
 adduser delain
-usermod -a -G www-data delain
 ```
 
 # Récupération du code source
@@ -73,6 +72,24 @@ psql delain < /home/delain/sql/initial_import.sql
 exit
 ```
 
+# Accès web
 
+## Changement d'utilisateur apache
+
+Il faut éditer le fichier **/etc/apache2/envvars** pour changer l'utilisateur qui lance les process apache :
+
+```
+export APACHE_RUN_USER=delain
+export APACHE_RUN_GROUP=delain
+```
+
+## Configuration simple (machine de dev seulement)
+
+Si vous n'utilisez qu'une machine, et qu'un nom de domain, vous pouvez faire pointer la racine par défaut du serveur web sur **/home/delain/delain/web/www**
+Pour cela, il faut changer la ligne **DocumentRoot** du fichier **/etc/apache2/sites-available/000-default.conf** puis redémarrer apache
+
+```
+systemctl restart apache2
+```
 
 
