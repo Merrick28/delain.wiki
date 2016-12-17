@@ -9,11 +9,15 @@ Si ce n'est pas le cas, il vous faudra adapter tous les chemins en fonction.
 
 Installation des packages postgresql, apache2, php
 
+```
+sudo apt install apache2 php libapache2-mod-php php-pgsql postgresql
+```
+
 ## Création d'un utilisateur dédié
 
 ```
-useradd delain
-usermod -a -G apache2 delain
+adduser delain
+usermod -a -G www-data delain
 ```
 
 # Récupération du code source
