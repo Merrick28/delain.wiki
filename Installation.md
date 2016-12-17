@@ -10,7 +10,8 @@ Si ce n'est pas le cas, il vous faudra adapter tous les chemins en fonction.
 Installation des packages postgresql, apache2, php, postfix (pour les envois de mail)
 
 ```
-sudo apt install apache2 php libapache2-mod-php php-pgsql postgresql postfix
+sudo apt install apache2 php libapache2-mod-php php-pgsql postgresql postfix php-apcu
+sudo a2enmod rewrite
 ```
 
 ## Création d'un utilisateur dédié
