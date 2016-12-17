@@ -86,7 +86,18 @@ export APACHE_RUN_GROUP=delain
 ## Configuration simple (machine de dev seulement)
 
 Si vous n'utilisez qu'une machine, et qu'un nom de domain, vous pouvez faire pointer la racine par défaut du serveur web sur **/home/delain/delain/web/www**
-Pour cela, il faut changer la ligne **DocumentRoot** du fichier **/etc/apache2/sites-available/000-default.conf** puis redémarrer apache
+Pour cela, il faut changer la ligne **DocumentRoot** du fichier **/etc/apache2/sites-available/000-default.conf** 
+
+```
+DocumentRoot /home/delain/delain/web/www
+<Directory />
+  Options FollowSymLinks
+  AllowOverride All
+  Require all granted
+</Directory>
+```
+
+Puis redémarrer apache
 
 ```
 systemctl restart apache2
