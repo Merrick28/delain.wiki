@@ -36,27 +36,17 @@ Si vous avez fait un fork du projet, remplacez l'URL par celle de votre fork.
 
 ## Droits d'accès
 
-La base de données nécessite un groupe "delain" pour fonctionner. 
+La base de données nécessite un groupe **delain** pour fonctionner, ainsi que d'un utilisateur **webdelain**. 
 S'il n'est pas créé, vous devez le faire :
 
 ```
-su - postgresql
+sudo su - postgres
 psql
 create group delain;
-exit
-exit
-```
-
-Il faut également créer un utilisateur **webdelain ** qui aura accès aux objets. Si cet utilisateur n'existe pas encore :
-
-```
-su - postgresql
-psql
 create role webdelain INHERIT IN GROUP delain WITH PASSWORD 'mypassword';
 exit
 exit
 ```
-
 
 Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
 
