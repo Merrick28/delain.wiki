@@ -26,6 +26,7 @@ Mettez vous dans le répertoire désiré (/home/delain par défaut)
 
 ```
 git clone https://github.com/Merrick28/delain.git
+chown -R delain:delain delain
 chmod -R 777 delain/sql
 ```
 
