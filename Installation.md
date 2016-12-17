@@ -7,10 +7,10 @@ Si ce n'est pas le cas, il vous faudra adapter tous les chemins en fonction.
 
 ## Dépendances
 
-Installation des packages postgresql, apache2, php
+Installation des packages postgresql, apache2, php, postfix (pour les envois de mail)
 
 ```
-sudo apt install apache2 php libapache2-mod-php php-pgsql postgresql
+sudo apt install apache2 php libapache2-mod-php php-pgsql postgresql postfix
 ```
 
 ## Création d'un utilisateur dédié
@@ -21,9 +21,10 @@ adduser delain
 
 # Récupération du code source
 
-Mettez vous dans le répertoire désiré (/home/delain par défaut)  
+Ces actions se font en tant qu'utilisateur delain 
 
 ```
+su - delain 
 git clone https://github.com/Merrick28/delain.git
 chown -R delain:delain delain
 chmod -R 777 delain/sql
@@ -58,7 +59,7 @@ local   all   all   peer
 ```
 Puis redémarrer postgrels
 ```
-systemctl restart postgresql
+sudo systemctl restart postgresql
 ```
 
 ## Importation des données
@@ -72,7 +73,7 @@ psql delain < /home/delain/sql/initial_import.sql
 exit
 ```
 
-# Accès web
+# Configuration apache
 
 ## Changement d'utilisateur apache
 
@@ -100,7 +101,36 @@ DocumentRoot /home/delain/delain/web/www
 Puis redémarrer apache
 
 ```
-systemctl restart apache2
+sudo systemctl restart apache2
+```
+# Configuration projet
+
+A partir d'ici, on ne travaille qu'avec l'utilisateur **delain**
+
+## configuration générale
+
+```
+cd delain/web/www/includes/
+cp conf_dist.php conf.php
+```
+Editez le nouveau fichier pour correspondre à vos besoins
+
+## fichiers .htaccess
+
+Dans le répertoire **/home/delain/delain/web/www**, créez le fichier **.htacess**
+
+```
+php_value error_log /home/delain/delain/web/www/debug/php.log
+php_value include_path .:/home/delain/delain/web/phplib-7.4a/php:/home/delain/delain/web/www/includes
+php_value auto_prepend_file  /home/delain/delain/web/www/includes/delain_header.php
+php_value auto_append_file /home/delain/delain/web/www/includes/delain_footer.php 
 ```
 
+Dans le **/home/delain/delain/web/www/api**, créez le fichier **.htacess**
 
+```
+RewriteRule ^linkrequest-([0-9]+)/([0-9]+).([a-z]+)$  /linkrequest.php?numappli=$1&numcompte=$2&extension=$3 [L]
+RewriteRule ^getkey-([0-9]+)/([0-9]+).([a-z]+)$  /getkey.php?numappli=$1&numcompte=$2&extension=$3 [L]
+RewriteRule ^login-([0-9]+)/([0-9]+)/([a-z0-9]+)/([a-z0-9]+).([a-z]+)$  /login.php?numappli=$1&numcompte=$2&id=$3&cle=$4&extension=$5 [L]
+RewriteRule ^game/([a-z0-9]+)-([0-9]+)-([0-9]+)/([a-z0-9]+).([a-z]+)$  /game/$1.php?type_auth=externe&ext_appli=2&ext_perso_cod=$3&ext_session_id=$4&extension=$5 [L]
+```
