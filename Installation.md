@@ -45,7 +45,7 @@ sudo su - postgres
 psql
 create group delain;
 create role webdelain LOGIN INHERIT IN GROUP delain PASSWORD 'mypassword';
-exit
+\q
 exit
 ```
 
