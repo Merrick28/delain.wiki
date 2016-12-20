@@ -1,6 +1,7 @@
 Wiki du projet Delain.
 
 * [Installation](Installation)
+* [Insallation, fonctions avancées](Installation_avancee)
 * [Best practices](Best-practices)
     * [PDO](PDO)
     * [CRUD](CRUD)
