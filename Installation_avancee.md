@@ -51,6 +51,7 @@ sudo su - delain
 ```
 Puis
 ```
+chmod 755 /home/delain/delain/shell/*
 cat /home/delain/delain/system/crontab |crontab -
 ```
 
