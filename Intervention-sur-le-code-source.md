@@ -12,6 +12,7 @@ Quand vous êtes sur que votre code est ok, cliquez sur "new pull request". Cela
 
 # Modifications de la structure de la base de données
 
-(TODO : à écrire)
+Pour chaque modification de la base de données (structure, fonctions, data...), vous devez écrire un fichier dans le répertoire sql. Ce fichier doit être daté YYYYMMDD-<fonctionnalité> (par exemple 20161220-amelioration_magie).
 
+Ce fichier peut contenir autant de requêtes que nécessaires, séparées par des points-virgule.
 
