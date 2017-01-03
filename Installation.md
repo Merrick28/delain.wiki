@@ -81,8 +81,9 @@ Une fois les premières données importées, il faut importer les différentiels
 ```
 su - delain
 for import in `find /home/delain/delain/sql -type f| grep -v "initial_import.sql"|sort`; do
-psql -U webdelain -f $import
+psql -U webdelain -f $import -d delain
 done
+exit
 ```
 
 Le mot de passe de l'utilisateur webdelain sera demandé autant de fois qu'il y a de fichier à importer.
