@@ -60,7 +60,7 @@ avant la ligne
 ```
 local   all   all   peer
 ```
-Puis redémarrer postgrels
+Puis redémarrer postgresql
 ```
 sudo systemctl restart postgresql
 ```
@@ -70,11 +70,22 @@ sudo systemctl restart postgresql
 Par défaut, on installe dans une base de données "delain". Si vous souhaitez utiliser un autre nom pour la base de données, adaptez le code ci dessous (pour la partie createdb et psql).
 
 ```
-su - postgresql
+su - postgres
 createdb delain
 psql delain < /home/delain/sql/initial_import.sql
 exit
 ```
+
+Une fois les premières données importées, il faut importer les différentiels créés depuis l'import initial
+
+```
+su - delain
+for import in `find /home/delain/delain/sql -type f| grep -v "initial_import.sql"|sort`; do
+psql -U webdelain -f $import
+done
+```
+
+Le mot de passe de l'utilisateur webdelain sera demandé autant de fois qu'il y a de fichier à importer.
 
 # Configuration apache
 
