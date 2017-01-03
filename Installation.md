@@ -134,4 +134,16 @@ Editez le nouveau fichier pour correspondre à vos besoins :
 * G_IMAGES : En général, c'est G_URL + 'images/' (soit http://localhost/images). En production, vous pouvez choisir de séparer les images sur un virtualhost séparé pour booster les performances (voir [ce post](https://www.sdewitte.net/2011/01/20110114optimisations-apachephppostgres-pour-site-a-haut-volume-partie-2-3/) pour plus d'explications)
 * NOM_COOK : Obsolète, cette valeur n'est plus utilisée
 * IMG_PATH : même valeur que G_IMAGES
+* SERVER_PROD : doit rester à false. Variable présente pour des soucis de compatibilité
+* SERVER_HOST : hôte postgresql (par défaut localhost)
+* SERVER_USERNAME : user postgresql (par défaut webdelain)
+* SERVER_PASSWORD : password pour l'utilisateur webdelain
+* SERVER_DBNAME : nom de la database (par défaut delain)
+* URL_API : Obsolète, cette valeur n'est plus utilisée
+* SMTP_HOST : Hôte pour l'envoi des mails. Si vide, localhost sera utilisé. Vous pouvez mettre le serveur SMTP de votre provider pour les machines de développement.
+* SMTP_PORT : Port pour l'envoi des mails par smtp. Non utilisé si SMTP_HOST est vide.
+* SMTP_USER : Nom d'utilisateur pour l'envoi des mails par smtp. Non utilisé si SMTP_HOST est vide.
+* SMTP_PASSWORD : Mot de passe pour l'envoi des mails par smtp. Non utilisé si SMTP_HOST est vide.
+
+
 
