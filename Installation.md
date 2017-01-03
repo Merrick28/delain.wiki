@@ -132,6 +132,6 @@ Editez le nouveau fichier pour correspondre à vos besoins :
 
 * G_URL : URL d'accès à votre projet (http://localhost/ si vous avez suivi cette documentation)
 * G_IMAGES : En général, c'est G_URL + 'images/' (soit http://localhost/images). En production, vous pouvez choisir de séparer les images sur un virtualhost séparé pour booster les performances (voir [ce post](https://www.sdewitte.net/2011/01/20110114optimisations-apachephppostgres-pour-site-a-haut-volume-partie-2-3/) pour plus d'explications)
-* NOM_COOK : Valeur arbitraire
+* NOM_COOK : Obsolète, cette valeur n'est plus utilisée
 * IMG_PATH : même valeur que G_IMAGES
 
