@@ -82,7 +82,7 @@ Une fois les premières données importées, il faut importer les différentiels
 su - delain
 export PGPASSWORD='mettre-ici-le-password-de-webdelain' 
 for import in `find /home/delain/delain/sql -type f| grep -v "initial_import.sql"|sort`; do
-psql -U webdelain -f $import -d delain
+psql -U webdelain -f $import -d delain ;
 done
 exit
 ```
