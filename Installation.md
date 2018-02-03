@@ -87,6 +87,16 @@ done
 exit
 ```
 
+Il faut ensuite importer les fonctions 
+``` 
+su - delain
+export PGPASSWORD='mettre-ici-le-password-de-webdelain' 
+for import in `find /home/delain/delain/fonctions_sql -type f`; do
+psql -U webdelain -f $import -d delain ;
+done
+exit
+``` 
+
 Remplacez "_mettre-ici-le-password-de-webdelain_" par le mot de passe de l'utilisateur webdelain.
 
 # Configuration apache
